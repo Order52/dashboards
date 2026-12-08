@@ -44,11 +44,34 @@ th{position:sticky;top:0;background:var(--side);text-align:left;padding:.45rem .
 td{padding:.4rem .7rem;border-top:1px solid var(--line);white-space:nowrap}
 .warn{background:rgba(245,158,11,.15);border-radius:.5rem;padding:1rem;color:var(--txt)}
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:9;color:var(--mut)}
+
+html,body{background:#f5f7fa}
+aside{width:280px;background:#fff;border-right:1px solid #e5e8ee;padding:1.4rem 1.1rem 2rem}
+main{padding:1.6rem 2.2rem 5rem;background:#f5f7fa}
+h1{font-size:1.55rem;padding:0 0 .2rem;font-weight:650;letter-spacing:-.01em}
+h3{font-size:1rem;font-weight:600;padding:0;margin:0 0 .8rem}
+h2.sb{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:1rem 0 .4rem}
+.brand{display:flex;flex-direction:column;margin-bottom:1.1rem}.brand b{font-size:1.15rem}.brand span{font-size:.8rem;color:var(--mut)}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav a{padding:.5rem .75rem;border-radius:8px;cursor:pointer;font-size:.92rem;color:var(--txt);border-left:3px solid transparent}
+#nav a:hover{background:#f1f4f8}#nav a.on{background:#e8f3f2;color:#0f766e;font-weight:600;border-left-color:#0f766e}
+.navsep{height:1px;background:#e5e8ee;margin:1rem 0 .2rem}
+.panel{background:#fff;border:1px solid #e5e8ee;border-radius:12px;padding:1.1rem 1.2rem}
+.sec{margin-bottom:1.1rem;scroll-margin-top:1rem}
+.metric .l{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.metric .v{font-size:1.7rem;font-weight:650;line-height:1.3;margin-top:.2rem}
+.cap{margin-bottom:1.2rem}
+details.ex.panel{padding:0}details.ex.panel>summary{padding:.9rem 1.2rem}
+.side input[type=date],input[type=date]{background:#f4f6f8}
+.chips{background:transparent;padding:0}
+@media(max-width:1000px){aside{width:auto;border-right:0;border-bottom:1px solid #e5e8ee}#nav{flex-direction:row;flex-wrap:wrap}main{padding:1rem}}
 </style></head>
 <body>
 <div id="boot">Loading dashboard…</div>
 <div class="layout" id="app" style="display:none">
 <aside class="side">
+  <div class="brand"><b>Bandwidth</b><span>Network usage dashboard</span></div>
+  <nav id="nav"><a data-t="s-overview">Overview</a><a data-t="s-trends">Trends</a><a data-t="s-hosts">Hosts &amp; apps</a><a data-t="s-pattern">Weekly pattern</a><a data-t="s-anom">Anomalies</a><a data-t="s-fc">Forecast</a><a data-t="s-data">Data quality</a></nav>
+  <div class="navsep"></div>
   <details class="ex"><summary>Data source and upload</summary><div class="exb" id="src"></div></details>
   <h2 class="sb">Filters</h2>
   <div class="lbl">Date range</div><div class="dates"><input type="date" id="d1"><input type="date" id="d2"></div>
@@ -165,12 +188,13 @@ function render(){
   let tb=0,pk=0,sm=0;for(let i=0;i<n;i++){tb+=bytes[i];pk=Math.max(pk,mbps[i]);sm+=mbps[i]}
   const dbg=window.__dbg={total:tb/1e9,peak:pk,avg:sm/n,anom:an.length,topz:an.map(i=>z[i]).sort((a,b)=>b-a).slice(0,5)};
   // ---- layout
-  body.innerHTML=`<div class="cols c4">${[['Total transferred',(tb/1e9).toFixed(2)+' GB'],['Peak rate',pk.toFixed(2)+' Mbps'],['Average rate',(sm/n).toFixed(2)+' Mbps'],['Anomalous hours',an.length]].map(([l,v])=>`<div class="metric"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
-   <h3>Bandwidth over time</h3><div id="c1"></div>
-   <div class="cols c2"><div><h3>Top ${S.topn} hosts</h3><div id="c2"></div></div><div><h3>Application share</h3><div id="c3"></div></div></div>
-   <h3>Usage pattern: hour of day × weekday</h3><div id="c4"></div>
-   <div class="cols c2"><div><h3>Detected anomalies</h3><div id="tb"></div></div><div><h3>24-hour forecast</h3><div id="c5"></div></div></div>
-   <details class="ex" style="margin-top:1rem"><summary>Data quality / ETL audit</summary><div class="exb" id="etl"></div></details>`;
+  body.innerHTML=`<section class="sec" id="s-overview"><div class="cols c4">${[['Total transferred',(tb/1e9).toFixed(2)+' GB'],['Peak rate',pk.toFixed(2)+' Mbps'],['Average rate',(sm/n).toFixed(2)+' Mbps'],['Anomalous hours',an.length]].map(([l,v])=>`<div class="panel metric"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div></section>
+   <section class="sec" id="s-trends"><div class="panel"><h3>Bandwidth over time</h3><div id="c1"></div></div></section>
+   <section class="sec" id="s-hosts"><div class="cols c2"><div class="panel"><h3>Top ${S.topn} hosts</h3><div id="c2"></div></div><div class="panel"><h3>Application share</h3><div id="c3"></div></div></div></section>
+   <section class="sec" id="s-pattern"><div class="panel"><h3>Usage pattern: hour of day × weekday</h3><div id="c4"></div></div></section>
+   <section class="sec" id="s-anom"><div class="panel"><h3>Detected anomalies</h3><div id="tb"></div></div></section>
+   <section class="sec" id="s-fc"><div class="panel"><h3>24-hour forecast</h3><div id="c5"></div></div></section>
+   <section class="sec" id="s-data"><details class="ex panel"><summary>Data quality / ETL audit</summary><div class="exb" id="etl"></div></details></section>`;
   // 1 time series
   let xs,ys;
   if(S.gran==='Hourly'){xs=Array.from({length:n},(_,i)=>hourISO(first+i));ys=Array.from(mbps)}
@@ -209,4 +233,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 $('#boot').remove();$('#app').style.display='';render();
 })().catch(e=>{const b=document.getElementById('boot');if(b){b.style.padding='2rem';b.textContent='Could not start the dashboard ('+e.message+'). Please open this file in an up-to-date Chrome, Edge, Firefox or Safari.'}});
 </script>
-</body></html>
+<script>
+(()=>{const nav=document.getElementById('nav');if(!nav)return;
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=document.getElementById(a.dataset.t);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+const mark=()=>{let cur=null;nav.querySelectorAll('a').forEach(a=>{const t=document.getElementById(a.dataset.t);if(t&&t.getBoundingClientRect().top<=140)cur=a});nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===(cur||nav.querySelector('a'))))};
+addEventListener('scroll',mark,{passive:true});setInterval(mark,500)})();
+</script></body></html>
