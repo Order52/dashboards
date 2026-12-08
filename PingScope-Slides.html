@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PingScope - Slides</title><style>
+:root{--bg:#0b1020;--card:#151c33;--line:#26304f;--txt:#eef1fb;--mut:#9aa6c8;--a:#5b8cff;--b:#22d3a6;--c:#ff6b8b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(40px);transition:.45s;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(91,140,255,.18),transparent),radial-gradient(700px 400px at -10% 110%,rgba(34,211,166,.12),transparent)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}.slide.past{transform:translateX(-40px)}
+h1{font-size:clamp(34px,6vw,76px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.8vw,48px);margin-bottom:3vh;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:clamp(12px,1.2vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:2vh;font-weight:600}
+p,li{font-size:clamp(16px,1.9vw,26px);color:var(--mut);line-height:1.5}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;gap:2vw;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.8vw}
+.card h3{font-size:clamp(18px,2.1vw,30px);margin-bottom:1vh}.card p,.card li{font-size:clamp(14px,1.5vw,21px)}
+.card .by{margin-top:1.4vh;color:var(--b);font-size:clamp(13px,1.3vw,18px);font-weight:600}
+ul{list-style:none;padding:0}li{padding:.7vh 0 .7vh 1.6em;position:relative}li::before{content:"";position:absolute;left:0;top:1.35vh;width:.6em;height:.6em;border-radius:50%;background:var(--a)}
+.flow{display:flex;align-items:stretch;gap:1vw;flex-wrap:wrap}.flow .card{flex:1;min-width:150px;text-align:center}.arr{align-self:center;color:var(--a);font-size:2.4vw}
+.stats{display:grid;gap:1.6vw;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:3vh}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.4vw}.stat b{display:block;font-size:clamp(28px,4.4vw,60px);color:var(--b)}.stat span{color:var(--mut);font-size:clamp(12px,1.3vw,18px)}
+.stat.bad b{color:var(--c)}
+.link{color:var(--a);text-decoration:none;word-break:break-all;font-size:clamp(14px,1.6vw,22px)}
+.nav{position:fixed;bottom:2.5vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+.nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.nav button:hover{background:var(--a)}.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}.dots i.on{background:var(--a);width:24px;border-radius:4px}
+.num{position:fixed;top:3vh;right:3vw;color:var(--mut);font-size:14px;z-index:5}
+</style></head><body>
+<div class="num" id="num"></div><div class="deck" id="deck"><section class="slide"><div class="tag">Group GB IE</div><h1><span class="grad">PingScope</span><br>Latency Analysis</h1><p style="margin-top:3vh;max-width:32em">An interactive dashboard that shows where the internet feels slow, and why.</p><p style="margin-top:3vh;color:var(--txt)">Teeba Nazar</p></section><section class="slide"><div class="tag">The data</div><h2>What we measured</h2><div class="stats"><div class="stat"><b>60,480</b><span>probes</span></div><div class="stat"><b>42</b><span>routes</span></div><div class="stat"><b>6</b><span>source cities</span></div></div><p>Amman, Dubai, London, Nairobi, Reykjavik and Singapore, probing CDN, Cloud, DNS and Gaming services over 5G, Cable, Fiber, LTE and Satellite.</p></section><section class="slide"><div class="tag">Headline numbers</div><h2>How fast is it?</h2><div class="stats"><div class="stat"><b>98 ms</b><span>median RTT</span></div><div class="stat"><b>709 ms</b><span>P95 RTT</span></div><div class="stat"><b>3410 ms</b><span>P99.9 RTT</span></div><div class="stat"><b>16.9 ms</b><span>jitter</span></div><div class="stat"><b>0.54%</b><span>packet loss</span></div></div></section><section class="slide"><div class="tag">Finding</div><h2>Status: <span style="color:var(--c)">CRITICAL</span></h2><div class="stats"><div class="stat bad"><b>17.8%</b><span>of probes over the 300 ms budget</span></div><div class="stat bad"><b>~1 s</b><span>p95 on the slowest routes</span></div></div><p>The seven slowest routes all start in Reykjavik.</p></section><section class="slide"><div class="tag">Explore</div><h2>Inside the dashboard</h2><div class="grid"><div class="card"><h3>Tabs</h3><p>Overview, Routes, Rhythm, Incidents and Raw data with CSV export.</p></div><div class="card"><h3>Filters</h3><p>City, service, connection and date window.</p></div><div class="card"><h3>Controls</h3><p>Latency budget, time bucket and spike sensitivity.</p></div></div></section><section class="slide"><div class="tag">Live demo</div><h2>Try it <span class="grad">now</span></h2><div class="card" style="max-width:640px"><h3>PingScope</h3><p>One file, works in any browser.</p><p style="margin-top:1.5vh"><a class="link" href="PingScope.html">PingScope.html</a></p></div><p style="margin-top:4vh;font-size:clamp(22px,3vw,40px);color:var(--txt)">Thank you</p></section></div>
+<div class="nav"><button id="p">‹</button><div class="dots" id="dots"></div><button id="n">›</button></div><script>
+const S=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let i=0;
+S.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+document.getElementById('n').onclick=()=>go(i+1);document.getElementById('p').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>

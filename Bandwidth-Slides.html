@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Network Bandwidth Dashboard - Slides</title><style>
+:root{--bg:#0b1020;--card:#151c33;--line:#26304f;--txt:#eef1fb;--mut:#9aa6c8;--a:#5b8cff;--b:#22d3a6;--c:#ff6b8b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(40px);transition:.45s;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(91,140,255,.18),transparent),radial-gradient(700px 400px at -10% 110%,rgba(34,211,166,.12),transparent)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}.slide.past{transform:translateX(-40px)}
+h1{font-size:clamp(34px,6vw,76px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.8vw,48px);margin-bottom:3vh;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:clamp(12px,1.2vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:2vh;font-weight:600}
+p,li{font-size:clamp(16px,1.9vw,26px);color:var(--mut);line-height:1.5}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;gap:2vw;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.8vw}
+.card h3{font-size:clamp(18px,2.1vw,30px);margin-bottom:1vh}.card p,.card li{font-size:clamp(14px,1.5vw,21px)}
+.card .by{margin-top:1.4vh;color:var(--b);font-size:clamp(13px,1.3vw,18px);font-weight:600}
+ul{list-style:none;padding:0}li{padding:.7vh 0 .7vh 1.6em;position:relative}li::before{content:"";position:absolute;left:0;top:1.35vh;width:.6em;height:.6em;border-radius:50%;background:var(--a)}
+.flow{display:flex;align-items:stretch;gap:1vw;flex-wrap:wrap}.flow .card{flex:1;min-width:150px;text-align:center}.arr{align-self:center;color:var(--a);font-size:2.4vw}
+.stats{display:grid;gap:1.6vw;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:3vh}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.4vw}.stat b{display:block;font-size:clamp(28px,4.4vw,60px);color:var(--b)}.stat span{color:var(--mut);font-size:clamp(12px,1.3vw,18px)}
+.stat.bad b{color:var(--c)}
+.link{color:var(--a);text-decoration:none;word-break:break-all;font-size:clamp(14px,1.6vw,22px)}
+.nav{position:fixed;bottom:2.5vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+.nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.nav button:hover{background:var(--a)}.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}.dots i.on{background:var(--a);width:24px;border-radius:4px}
+.num{position:fixed;top:3vh;right:3vw;color:var(--mut);font-size:14px;z-index:5}
+</style></head><body>
+<div class="num" id="num"></div><div class="deck" id="deck"><section class="slide"><div class="tag">Group GB IE</div><h1>Network Bandwidth<br><span class="grad">Usage Dashboard</span></h1><p style="margin-top:3vh;max-width:32em">Data Science Engineering course project, University of Technology.</p><p style="margin-top:3vh;color:var(--txt)">Ali Alakbar Abdulrhem</p></section><section class="slide"><div class="tag">The idea</div><h2>Where does the traffic go?</h2><ul><li>Networks produce millions of raw flow records</li><li>Raw files are hard to read and hard to trust</li><li>We turn them into a clean database and a live dashboard</li></ul></section><section class="slide"><div class="tag">Pipeline</div><h2>From raw file to dashboard</h2><div class="flow"><div class="card"><h3>Ingest</h3><p>Flow CSV checked by ETL</p></div><div class="arr">→</div><div class="card"><h3>Store</h3><p>Normalized SQLite (3NF)</p></div><div class="arr">→</div><div class="card"><h3>Transform</h3><p>Hourly table and data mart</p></div><div class="arr">→</div><div class="card"><h3>Serve</h3><p>Streamlit and Plotly</p></div></div></section><section class="slide"><div class="tag">Features</div><h2>What you can do with it</h2><ul><li>Filter by date range, hourly or daily view, top-N hosts and protocols</li><li>Spot anomalies with an adjustable z-score threshold</li><li>See forecasts (Holt-Winters) and the top talkers</li><li>Upload your own CSV or Excel flow file</li></ul></section><section class="slide"><div class="tag">Quality</div><h2>Built to be trusted</h2><div class="stats"><div class="stat"><b>17</b><span>automated tests</span></div><div class="stat"><b>46K</b><span>synthetic flows</span></div><div class="stat"><b>3NF</b><span>normalized schema</span></div></div><p>Includes a Dockerfile, full report, slides and documentation. Data is synthetic, so findings describe the pipeline, not a real network.</p></section><section class="slide"><div class="tag">Live demo</div><h2>Try it <span class="grad">now</span></h2><div class="card" style="max-width:640px"><h3>Network Bandwidth Dashboard</h3><p>Runs fully in the browser, no install.</p><p style="margin-top:1.5vh"><a class="link" href="Bandwidth-Dashboard.html">Bandwidth-Dashboard.html</a></p></div><p style="margin-top:4vh;font-size:clamp(22px,3vw,40px);color:var(--txt)">Thank you</p></section></div>
+<div class="nav"><button id="p">‹</button><div class="dots" id="dots"></div><button id="n">›</button></div><script>
+const S=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let i=0;
+S.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+document.getElementById('n').onclick=()=>go(i+1);document.getElementById('p').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
