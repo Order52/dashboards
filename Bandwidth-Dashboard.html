@@ -235,7 +235,8 @@ $('#boot').remove();$('#app').style.display='';render();
 </script>
 <script>
 (()=>{const nav=document.getElementById('nav');if(!nav)return;
-nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=document.getElementById(a.dataset.t);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-const mark=()=>{let cur=null;nav.querySelectorAll('a').forEach(a=>{const t=document.getElementById(a.dataset.t);if(t&&t.getBoundingClientRect().top<=140)cur=a});nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===(cur||nav.querySelector('a'))))};
+let forced=null,fy=0;
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=document.getElementById(a.dataset.t);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});forced=a;setTimeout(()=>{fy=scrollY},1300)}});
+const mark=()=>{if(forced&&fy&&Math.abs(scrollY-fy)>40)forced=null;let cur=forced;if(cur){nav.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===cur));return}nav.querySelectorAll('a').forEach(a=>{const t=document.getElementById(a.dataset.t);if(t&&t.getBoundingClientRect().top<=140)cur=a});nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===(cur||nav.querySelector('a'))))};
 addEventListener('scroll',mark,{passive:true});setInterval(mark,500)})();
 </script></body></html>
