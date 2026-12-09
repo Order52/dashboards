@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PingScope - Slides</title><style>
-:root{--bg:#0b1020;--card:#151c33;--line:#26304f;--txt:#eef1fb;--mut:#9aa6c8;--a:#5b8cff;--b:#22d3a6;--c:#ff6b8b}
+:root{--bg:#ffffff;--card:#f5f7fa;--txt:#14181f;--mut:#5b6472;--line:#dfe4ec;--a:#0f766e;--b:#0f766e;--c:#be123c}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+html,body{height:100%;background:#ffffff;color:var(--txt);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
 .deck{position:fixed;inset:0}
-.slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(40px);transition:.45s;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(91,140,255,.18),transparent),radial-gradient(700px 400px at -10% 110%,rgba(34,211,166,.12),transparent)}
+.slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(40px);transition:.45s;pointer-events:none;background:transparent,transparent),transparent,transparent)}
 .slide.on{opacity:1;transform:none;pointer-events:auto}.slide.past{transform:translateX(-40px)}
 h1{font-size:clamp(34px,6vw,76px);line-height:1.05;letter-spacing:-.02em}
 h2{font-size:clamp(26px,3.8vw,48px);margin-bottom:3vh;letter-spacing:-.01em}
 .tag{display:inline-block;font-size:clamp(12px,1.2vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:2vh;font-weight:600}
 p,li{font-size:clamp(16px,1.9vw,26px);color:var(--mut);line-height:1.5}
-.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:var(--a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grid{display:grid;gap:2vw;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.8vw}
 .card h3{font-size:clamp(18px,2.1vw,30px);margin-bottom:1vh}.card p,.card li{font-size:clamp(14px,1.5vw,21px)}
